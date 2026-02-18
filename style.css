@@ -1,0 +1,22 @@
+body { font-family: 'Arial', sans-serif; margin: 0; background: #f4f4f4; display: flex; }
+.sidebar { width: 240px; height: 100vh; background: #2c3e50; color: white; position: fixed; }
+.sidebar-header { padding: 25px; font-weight: bold; background: #1a252f; text-align: center; }
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar li { padding: 15px 25px; cursor: pointer; border-bottom: 1px solid #34495e; }
+.sidebar li:hover { background: #3498db; }
+
+.content { margin-left: 240px; padding: 40px; width: 100%; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+.card { background: white; padding: 20px; border-radius: 3px; border-left: 5px solid #2c3e50; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.classic-table { width: 100%; border-collapse: collapse; background: white; }
+.classic-table th, .classic-table td { border: 1px solid #ccc; padding: 12px; text-align: left; }
+.classic-table th { background: #eee; }
+
+input, textarea, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; }
+button { padding: 10px 20px; background: #2c3e50; color: white; border: none; cursor: pointer; }
+#login-overlay { position: fixed; width: 100%; height: 100%; background: #2c3e50; display: flex; justify-content: center; align-items: center; z-index: 100; }
+.login-card { background: white; padding: 40px; border-radius: 5px; }

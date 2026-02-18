@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Classic Workspace Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-overlay">
+        <div class="login-card">
+            <h2>Portal Login</h2>
+            <input type="text" id="user-id" placeholder="User ID">
+            <input type="password" id="user-pass" placeholder="Passcode">
+            <button class="btn-primary" onclick="handleLogin()">Login</button>
+        </div>
+    </div>
+
+    <div id="app-container" style="display:none;">
+        <nav class="sidebar">
+            <div class="sidebar-header">SCHOOL HUB</div>
+            <ul>
+                <li onclick="showTab('homework')">Homework</li>
+                <li onclick="showTab('classroom')">Classroom</li>
+                <li onclick="showTab('behaviour')">Behaviour</li>
+                <li onclick="showTab('detentions')">Detentions</li>
+                <li onclick="showTab('teachers')">Teachers</li>
+                <li id="teacher-nav" style="display:none; background:#34495e;" onclick="showTab('teacher-dash')">Teacher Dashboard</li>
+            </ul>
+            <button class="btn-logout" onclick="location.reload()">Logout</button>
+        </nav>
+
+        <main class="content">
+            <header class="top-bar">
+                <h1 id="tab-title">Homework</h1>
+                <div id="user-info"></div>
+            </header>
+
+            <section id="homework" class="tab-pane active"></section>
+
+            <section id="classroom" class="tab-pane">
+                <div class="grid">
+                    <div class="card"><h3>Books</h3><ul id="text-list"></ul></div>
+                    <div class="card"><h3>Notes</h3><ul id="note-list"></ul></div>
+                </div>
+            </section>
+
+            <section id="behaviour" class="tab-pane">
+                <div class="score">Balance: <span id="balance">0</span></div>
+                <table class="classic-table">
+                    <thead><tr><th>Date</th><th>Level</th><th>Reason</th><th>Points</th></tr></thead>
+                    <tbody id="behaviour-log"></tbody>
+                </table>
+            </section>
+
+            <section id="detentions" class="tab-pane">
+                <div id="detention-list"></div>
+            </section>
+
+            <section id="teachers" class="tab-pane">
+                <table class="classic-table" id="teacher-dir"></table>
+            </section>
+
+            <section id="teacher-dash" class="tab-pane">
+                <div class="grid">
+                    <div class="card">
+                        <h3>Set Homework</h3>
+                        <input type="text" id="hw-title" placeholder="Title">
+                        <textarea id="hw-desc" placeholder="Instructions"></textarea>
+                        <input type="date" id="hw-due">
+                        <button onclick="postHW()">Assign</button>
+                    </div>
+                    <div class="card">
+                        <h3>Manual Point Override</h3>
+                        <select id="target-student"></select>
+                        <select id="pt-val">
+                            <option value="-5">Level 2: Prohibited Content (-5)</option>
+                            <option value="1">Level 1: Good Work (+1)</option>
+                        </select>
+                        <button onclick="issuePoint()">Issue</button>
+                    </div>
+                    <div class="card">
+                        <h3>System: Add Person</h3>
+                        <input type="text" id="new-name" placeholder="Name">
+                        <input type="text" id="new-id" placeholder="ID">
+                        <input type="text" id="new-pass" placeholder="Pass">
+                        <button onclick="addPerson()">Add Student</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
